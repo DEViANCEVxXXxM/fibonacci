@@ -1,0 +1,34 @@
+/* Fibonacci 0.3 — geometry-only overrides. Loaded after upstream ATELIER. */
+:root{--f-gutter:18px;--f-gap:16px;--f-top:90px;--f-bottom:82px;--f-left:326px;--f-right:370px;--f-dock-center:50vw;--f-dock-max:calc(100vw - 36px);--f-caption-top:254px}
+html body{background:#06080b;isolation:isolate}
+/* Full viewport background; the transparent canvas retains its safe projection area. */
+#scene-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse var(--f-glow-w,36vw) var(--f-glow-h,53vh) at var(--f-dock-center) 46%,#111c2a 0%,#080d15 55%,#06080b 100%)}
+body #stage,body.ds-v3 #stage,body.panel-closed #stage,body.ds-v3.panel-closed #stage{position:fixed!important;inset:var(--f-top) var(--f-right) var(--f-bottom) var(--f-left)!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transition:none!important;overflow:hidden;z-index:0}
+body #stage .stage-vignette{display:none!important}
+body #stage-label,body #stage-bottom{left:0;right:0}
+body #stage-label{top:10px}body #stage-bottom{bottom:10px}
+body .top-bar,body.ds-v3 .top-bar{top:var(--f-gutter)!important;left:var(--f-gutter)!important;right:var(--f-gutter)!important}
+body .hud-overlay,body.ds-v3 .hud-overlay{top:var(--f-top)!important;left:var(--f-gutter)!important}
+body .scene-caption,body.ds-v3 .scene-caption{top:var(--f-caption-top)!important;left:var(--f-gutter)!important}
+body #inspector,body.ds-v3 #inspector{top:var(--f-top)!important;right:var(--f-gutter)!important;bottom:var(--f-bottom)!important;height:auto!important;max-height:none!important}
+/* Override shared dock transforms/right anchors, never its styling. */
+body #cam-dock.camera-dock,body.ds-v3 #cam-dock.camera-dock{position:fixed!important;left:var(--f-dock-center)!important;right:auto!important;bottom:var(--f-gutter)!important;top:auto!important;inset-inline-end:auto!important;inset-inline-start:var(--f-dock-center)!important;transform:translateX(-50%)!important;translate:none!important;margin:0!important;width:max-content!important;min-width:0!important;max-width:var(--f-dock-max)!important;justify-content:flex-start!important;overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:none}
+body #cam-dock .cam-tab{flex:0 0 auto!important}
+body #toast{left:var(--f-dock-center);bottom:calc(var(--f-bottom) + 12px)}
+body .ds-help{left:var(--f-gutter)!important;bottom:var(--f-gutter)!important}
+body.ui-hidden #stage,body.ds-v3.ui-hidden #stage{inset:0!important}
+body.ui-hidden #scene-backdrop{background:radial-gradient(ellipse at 50% 46%,#111c2a 0%,#080d15 47%,#06080b 76%)}
+body #stage #loading{background:transparent}
+body #topology-panel .preset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1199px){body .hud-overlay,body .scene-caption{display:none!important}}
+@media(max-width:650px){:root{--f-gutter:8px;--f-gap:10px}body #stage-label,body #stage-bottom{left:4px;right:4px}body #cam-dock .cam-tab{min-width:0!important}body .ds-help{display:none!important}}
+@media(max-height:650px){body .scene-caption{display:none!important}}
+
+/* Keep the fixed inspector shell out of the scroll chain. Only its body scrolls. */
+body #inspector,body.ds-v3 #inspector{overflow:clip!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+body #inspector .drawer-header,body #inspector .drawer-tabs{flex:0 0 auto!important}
+body #inspector .drawer-body{position:relative!important;flex:1 1 0px!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;scroll-padding-block:12px}
+/* Absolute invisible inputs must be anchored to their own label, not the fixed panel. */
+body #inspector .control-row{position:relative!important}
+body #inspector .control-row input[type=checkbox]{position:absolute!important;right:6px!important;left:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:34px!important;height:20px!important;margin:0!important;opacity:0!important;cursor:pointer;z-index:1}
+body #inspector .control-row .switch{pointer-events:none}

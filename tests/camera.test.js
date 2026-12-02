@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {cameraModes,cameraMode,setCameraMode,toggleCameraMode} from '../src/camera.js';
+import {cinematicState} from '../src/artifact.js';
+test('camera controllers are mutually exclusive for all mode transitions',()=>{for(const from of ['manual',...cameraModes])for(const to of cameraModes){const s=setCameraMode({},from);toggleCameraMode(s,to,true);assert.equal(cameraMode(s),to);assert.equal(cameraModes.filter(k=>s[k]).length,1);toggleCameraMode(s,to,false);assert.equal(cameraMode(s),'manual');assert.equal(cameraModes.filter(k=>s[k]).length,0);}});
+test('disabling an inactive controller preserves the active controller',()=>{for(const from of cameraModes)for(const to of cameraModes){if(from===to)continue;const s=setCameraMode({},from);toggleCameraMode(s,to,false);assert.equal(cameraMode(s),from);}});
+test('cinema never leaves valid Continuum range, including Infinity to Genesis',()=>{for(const tempo of [.5,1,1.8]){const total=6*9.8/tempo;for(let t=0;t<total*2;t+=.01){const s=cinematicState(t,tempo);assert.ok(s.state>=0&&s.state<=5,JSON.stringify(s));}assert.ok(cinematicState(total-1e-5,tempo).state<1e-6);assert.equal(cinematicState(0,tempo).state,0);}});
